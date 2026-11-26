@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opd-hospital"
+version = "1.0.0"
+description = "Command-file driven hospital OPD back-end: rosters, booking, queue, billing, insurance, reports"
+requires-python = ">=3.9"
+dependencies = []
+license = { text = "MIT" }
+
+[project.scripts]
+opd-web = "opd.web.server:main"
+opd-run = "opd.cli:main"
+
+[tool.setuptools]
+packages = ["opd", "opd.web"]
+
+[tool.setuptools.package-data]
+"opd.web" = ["static/*.css", "seed.cmd"]

@@ -1,0 +1,185 @@
+
+## 1. Master data  (today is Wed 2026-10-14)
+[005] CLOCK         OK    now Wed 2026-10-14 08:00
+[006] ADD_DOCTOR    OK    doctor D1 Dr Rao (CARDIOLOGY) fee 800
+[007] ADD_DOCTOR    OK    doctor D2 Dr Iyer (ORTHOPAEDICS) fee 1000
+[008] ADD_DOCTOR    OK    doctor D3 Dr Nair (GENERAL_MEDICINE) fee 500
+[009] ROSTER        OK    D1 roster MON,TUE,WED,THU,FRI,SAT 09:00-13:00 slot=15m; 486 free slots in window
+[010] ROSTER        OK    D2 roster WED,FRI 14:00-17:00 slot=20m; 100 free slots in window
+[011] ROSTER        OK    D3 roster MON,TUE,WED,THU,FRI,SAT 10:00-12:00 slot=10m; 378 free slots in window
+[013] ROSTER        ERROR BAD_SLOT_LEN: slot length must be one of (10, 15, 20) [BR-01]
+[014] ADD_CONTRACT  OK    contract ACME discounts {'CONSULT': Decimal('15'), 'LAB': Decimal('10'), 'PROCEDURE': Decimal('5')}
+[015] ADD_POLICY    OK    policy POL1 SI 50000 OPD 20000 copay 10%
+[016] ADD_PATIENT   OK    patient P1 Ravi, 45y, GENERAL, policy POL1
+[017] ADD_PATIENT   OK    patient P2 Meena, 72y, SENIOR
+[018] ADD_PATIENT   OK    patient P3 Arun, 30y, STAFF
+[019] ADD_PATIENT   OK    patient P4 Corp1, 35y, CORPORATE
+[020] ADD_PATIENT   OK    patient P5 Kiran, 28y, GENERAL
+[021] ADD_PATIENT   OK    patient P6 Sana, 33y, GENERAL
+[022] ADD_PATIENT   OK    patient P7 Walker, 50y, GENERAL
+[023] ADD_PATIENT   OK    patient P8 Emi, 61y, GENERAL
+[024] ADD_ITEM      OK    item LAB1 LAB 400
+[025] ADD_ITEM      OK    item LAB2 LAB 300
+[026] ADD_ITEM      OK    item PH1 PHARMACY 250
+[027] ADD_ITEM      OK    item PH2 PHARMACY 100
+[028] ADD_ITEM      OK    item PR1 PROCEDURE 12000
+[029] ADD_ITEM      OK    item PR2 PROCEDURE 2500
+[030] ADD_ITEM      OK    item R1 ROOM 4000
+[031] ADD_ITEM      OK    item CS1 COSMETIC 5000
+[032] ADD_PACKAGE   OK    package PKG1 price 2500 items LAB1:1,LAB2:1,PR2:1
+[033] SLOTS         OK    D1 2026-10-15: 18 slots
+      S19 Thu 15-Oct 09:00-09:15 REGULAR FREE
+      S20 Thu 15-Oct 09:15-09:30 REGULAR FREE
+      S21 Thu 15-Oct 09:30-09:45 REGULAR FREE
+      S22 Thu 15-Oct 09:45-10:00 REGULAR FREE
+      S23 Thu 15-Oct 10:00-10:15 REGULAR FREE
+      S34 Thu 15-Oct 10:00-10:15 OVERBOOK FREE
+      S24 Thu 15-Oct 10:15-10:30 REGULAR FREE
+      S25 Thu 15-Oct 10:30-10:45 REGULAR FREE
+      S26 Thu 15-Oct 10:45-11:00 REGULAR FREE
+      S27 Thu 15-Oct 11:15-11:30 REGULAR FREE
+      S28 Thu 15-Oct 11:30-11:45 REGULAR FREE
+      S35 Thu 15-Oct 11:30-11:45 OVERBOOK FREE
+      S29 Thu 15-Oct 11:45-12:00 REGULAR FREE
+      S30 Thu 15-Oct 12:00-12:15 REGULAR FREE
+      S31 Thu 15-Oct 12:15-12:30 REGULAR FREE
+      S32 Thu 15-Oct 12:30-12:45 REGULAR FREE
+      S33 Thu 15-Oct 12:45-13:00 REGULAR FREE
+      S36 Thu 15-Oct 12:45-13:00 OVERBOOK FREE
+
+## 2. Booking rules (BR-04..08)
+[036] BOOK          OK    A1 P1 with D1 S19 Thu 15-Oct 09:00-09:15 REGULAR [NEW]
+[037] BOOK          ERROR SAME_DAY_CLOSED: same-day booking closed 2h before session [BR-06]
+[038] BOOK          ERROR NO_SLOT: no free slot for D1 on 2026-11-20 at 09:00
+[039] BOOK          ERROR OVERBOOK_NOT_ALLOWED: OVERBOOK only for follow-ups and corporate [BR-04]
+[040] BOOK          OK    A2 P4 with D1 S34 Thu 15-Oct 10:00-10:15 OVERBOOK [NEW]
+[041] BOOK          OK    A3 P1 with D3 S588 Wed 14-Oct 10:10-10:20 REGULAR [NEW]
+[042] BOOK          OK    A4 P2 with D3 S587 Wed 14-Oct 10:00-10:10 REGULAR [NEW]
+[043] BOOK          OK    A5 P3 with D3 S589 Wed 14-Oct 10:20-10:30 REGULAR [NEW]
+[044] BOOK          OK    A6 P8 with D3 S590 Wed 14-Oct 10:30-10:40 REGULAR [NEW]
+[045] BOOK          OK    A7 P5 with D1 S20 Thu 15-Oct 09:15-09:30 REGULAR [NEW]
+[046] BOOK          OK    A8 P5 with D3 S601 Thu 15-Oct 10:00-10:10 REGULAR [NEW]
+[047] BOOK          OK    A9 P5 with D2 S497 Fri 16-Oct 14:00-14:20 REGULAR [NEW]
+[048] BOOK          OK    A10 P3 with D1 S39 Fri 16-Oct 09:30-09:45 REGULAR [NEW]
+[049] BOOK          OK    A11 P6 with D1 S51 Fri 16-Oct 12:45-13:00 REGULAR [NEW]
+[050] BOOK          OK    A12 P7 with D1 S127 Thu 22-Oct 09:00-09:15 REGULAR [NEW]
+
+## 3. Day-of queue, 14 Oct (BR-07, 09, 10, 11)
+[055] CLOCK         OK    now Wed 2026-10-14 10:26
+[056] CHECKIN       OK    A3 token T1 LATE (>15m): slot priority lost
+[057] CHECKIN       OK    A4 token T2 LATE (>15m): slot priority lost
+[058] CHECKIN       OK    A5 token T3
+[059] CHECKIN       OK    A6 token T4
+[060] WALKIN        OK    A13 walk-in P7 -> S591 Wed 14-Oct 10:40-10:50 REGULAR token T5
+[061] EMERGENCY     OK    A14 EMERGENCY P6 -> D3 token T6, priority 0
+[062] QUEUE         OK    D3 queue
+      #1 A14 T6 P6 [EMERGENCY]
+      #2 A4 T2 P2 [SENIOR70+]
+      #3 A5 T3 P3 [PRE-BOOKED]
+      #4 A6 T4 P8 [PRE-BOOKED]
+      #5 A3 T1 P1 [WALK-IN/LATE]
+      #6 A13 T5 P7 [WALK-IN/LATE]
+[063] NEXT          OK    D3 calls A14 (P6) T6
+[064] COMPLETE      OK    A14 consultation done (NEW)
+[065] NEXT          OK    D3 calls A4 (P2) T2
+[066] COMPLETE      OK    A4 consultation done (NEW)
+[067] NEXT          OK    D3 calls A5 (P3) T3
+[068] COMPLETE      OK    A5 consultation done (NEW)
+[069] NEXT          OK    D3 calls A6 (P8) T4
+[070] COMPLETE      OK    A6 consultation done (NEW)
+[071] NEXT          OK    D3 calls A3 (P1) T1
+[072] COMPLETE      OK    A3 consultation done (NEW)
+[073] NEXT          OK    D3 calls A13 (P7) T5
+[074] COMPLETE      OK    A13 consultation done (NEW)
+
+## 4. Billing and insurance for 14 Oct (BR-16..26)
+[078] BILL_ADD      OK    A3 + LAB1 x1; running total 900.00
+[079] BILL_ADD      OK    A3 + PH1 x2; running total 1460.00
+[080] BILL_ADD      OK    A3 + PR1 x1; running total 13460.00
+[081] BILL_ADD      OK    A3 + R1 x1; running total 17460.00
+[082] BILL_ADD      OK    A3 + CS1 x1; running total 23360.00
+[083] BILL_ADD      OK    A3 + PR2 x1; running total 25860.00
+[084] PREAUTH       OK    C1 pre-auth PARTIAL: insurer approves Rs8514.00 (co-pay Rs946.00); deductions: EXCLUDED, ROOM_RENT_CAP, WAITING_PERIOD
+[085] BILL_FINAL    OK    Bill B5 for A3 [FINAL]
+   CONSULT  Consultation                       CONSULT   gross    500.00 disc    0.00 gst    0.00 =    500.00
+   LAB1     CBC                                LAB       gross    400.00 disc    0.00 gst    0.00 =    400.00
+   PH1      Atorvastatin                       PHARMACY  gross    500.00 disc    0.00 gst   60.00 =    560.00
+   PR1      Angiography                        PROCEDURE gross  12000.00 disc    0.00 gst    0.00 =  12000.00
+   R1       Day-care bed                       ROOM      gross   4000.00 disc    0.00 gst    0.00 =   4000.00
+   CS1      Botox                              COSMETIC  gross   5000.00 disc    0.00 gst  900.00 =   5900.00
+   PR2      Stress test                        PROCEDURE gross   2500.00 disc    0.00 gst    0.00 =   2500.00
+   subtotal 24900.00  discount 0.00  gst 960.00  TOTAL 25860.00
+   insurer 8514.00  deposit adjusted 0  PATIENT PAYS 17346.00
+[087] BILL_ADD      OK    A5 + LAB1 x1; running total 570.00
+[088] BILL_ADD      OK    A5 + PH2 x1; running total 675.00
+[089] BILL_PKG      OK    A5 + package PKG1; running total 3175.00
+[090] BILL_SKIP     OK    A5 package PKG1 item LAB2 not performed; running total 2875.00
+[091] BILL_FINAL    OK    Bill B3 for A5 [FINAL]
+   CONSULT  Consultation                       CONSULT   gross    500.00 disc  250.00 gst    0.00 =    250.00
+   LAB1     CBC                                LAB       gross    400.00 disc   80.00 gst    0.00 =    320.00
+   PH2      Cough syrup                        PHARMACY  gross    100.00 disc    0.00 gst    5.00 =    105.00
+   LAB1     [PKG1] CBC                         LAB       gross    312.50 disc    0.00 gst    0.00 =    312.50
+   LAB2     [PKG1] ECG                         LAB       gross    234.38 disc    0.00 gst    0.00 =    234.38
+   PR2      [PKG1] Stress test                 PROCEDURE gross   1953.12 disc    0.00 gst    0.00 =   1953.12
+   LAB2     Refund unperformed LAB2 at list pr REFUND    gross   -300.00 disc       0 gst    0.00 =   -300.00
+   subtotal 3200.00  discount 330.00  gst 5.00  TOTAL 2875.00
+   insurer 0  deposit adjusted 0  PATIENT PAYS 2875.00
+[093] BILL_FINAL    OK    Bill B2 for A4 [FINAL]
+   CONSULT  Consultation                       CONSULT   gross    500.00 disc   50.00 gst    0.00 =    450.00
+   subtotal 500.00  discount 50.00  gst 0.00  TOTAL 450.00
+   insurer 0  deposit adjusted 0  PATIENT PAYS 450.00
+[094] BILL_FINAL    OK    Bill B1 for A14 [FINAL]
+   CONSULT  Consultation                       CONSULT   gross    500.00 disc    0.00 gst    0.00 =    500.00
+   subtotal 500.00  discount 0.00  gst 0.00  TOTAL 500.00
+   insurer 0  deposit adjusted 0  PATIENT PAYS 500.00
+
+## 5. Cancellation, doctor running late, doctor leave (BR-13, 14, 15)  - Fri 16 Oct
+[097] CLOCK         OK    now Thu 2026-10-15 11:00
+[098] NOSHOW        OK    A7 marked NO-SHOW (1 in last 90d)
+[099] NOSHOW        OK    A8 marked NO-SHOW (2 in last 90d)
+[100] CLOCK         OK    now Fri 2026-10-16 08:00
+[101] CANCEL        OK    A10 cancelled; fee Rs200.00; Rs200.00 due
+[102] CLOCK         OK    now Fri 2026-10-16 09:20
+[103] DOCTOR_LATE   OK    D1 late 15m (<20m): noted, no shift
+[104] DOCTOR_LATE   OK    D1 late 30m: 18 slots shifted, 3 crossed roster end
+      A11 moved to OVERBOOK S52 at 10:30
+[105] LEAVE         OK    D1 on leave 2026-10-22..2026-10-22
+      A12(P7) cancelled -> offer O1 slots S145,S163,S181
+[106] ACCEPT_OFFER  ERROR NOT_OFFERED: slot S9999 not in offer O1: ['S145', 'S163', 'S181']
+
+## 6. Third no-show -> deposit (BR-12); follow-up pricing (BR-08)
+[109] CLOCK         OK    now Fri 2026-10-16 15:00
+[110] NOSHOW        OK    A9 marked NO-SHOW (3 in last 90d); future bookings need Rs200 deposit
+[111] BOOK          OK    A15 P5 with D1 S91 Tue 20-Oct 09:00-09:15 REGULAR [NEW], DEPOSIT Rs200 collected
+[113] BOOK          OK    A16 P1 with D3 S669 Tue 20-Oct 10:50-11:00 OVERBOOK [FOLLOWUP]
+[114] BOOK          OK    A17 P1 with D3 S783 Fri 30-Oct 10:00-10:10 REGULAR [NEW]
+
+## 7. Reports
+[117] REPORT        OK    Utilisation (booked & attended vs REGULAR capacity; OVERBOOK can push >100%)
+   doctor  dept              regular  overbook  booked  booked%  attended  attended%
+   ------  ----------------  -------  --------  ------  -------  --------  ---------
+   D1      CARDIOLOGY        90       19        5       5.6%     0         0.0%     
+   D2      ORTHOPAEDICS      18       2         1       5.6%     0         0.0%     
+   D3      GENERAL_MEDICINE  72       12        7       9.7%     5         6.9%     
+[118] REPORT        OK    No-show rate (no-shows / due appointments that were seen or missed)
+   doctor  due  no-show  rate  
+   ------  ---  -------  ------
+   D1      1    1        100.0%
+   D2      1    1        100.0%
+   D3      6    1        16.7% 
+   ALL     8    3        37.5% 
+[119] REPORT        OK    Revenue by department (excl. GST; GST shown separately)
+   dept              CONSULT  PROCEDURE  LAB      PHARMACY  COSMETIC  ROOM     REFUND   CANCEL_FEE  net       gst   
+   ----------------  -------  ---------  -------  --------  --------  -------  -------  ----------  --------  ------
+   CARDIOLOGY        0        16453.12   546.88   0         0         0        -300.00  200.00      16900.00  0     
+   GENERAL_MEDICINE  1700.00  0          720.00   600.00    5000.00   4000.00  0        0           12020.00  965.00
+   TOTAL             1700.00  16453.12   1266.88  600.00    5000.00   4000.00  -300.00  200.00      28920.00  965.00
+[120] REPORT        OK    Claims: PARTIAL=1; insurer payable on settled claims 8514.00
+Rejection / deduction reasons
+   reason          claims  amount 
+   --------------  ------  -------
+   ROOM_RENT_CAP   1       8000.00
+   EXCLUDED        1       5900.00
+   WAITING_PERIOD  1       2500.00
+
+-- 92 ok, 5 errors
